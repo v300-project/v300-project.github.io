@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V300 — алгоритмические сигналы по криптофьючерсам Binance с открытой статистикой</title>
+<meta name="description" content="V300 — независимый алгоритмический проект: сканирует ~200 фьючерсов Binance и публикует сигналы (вход + цель) в Telegram-канал «На орешки». Полная статистика без отбора, без стоп-лоссов и без обещаний прибыли.">
+<link rel="canonical" href="https://v300-project.github.io/">
+<link rel="alternate" hreflang="ru" href="https://v300-project.github.io/">
+<link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/">
+<meta property="og:title" content="V300 — сигналы по криптофьючерсам с открытой статистикой">
+<meta property="og:description" content="4 480 сигналов, 77% достигли цели за 24 часа. Риски и просадки опубликованы честно.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v300-project.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "V300",
+      "url": "https://v300-project.github.io/",
+      "inLanguage": ["ru", "en"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "V300 — сигналы «На орешки»",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Telegram",
+      "url": "https://t.me/na_oreshki_access_bot",
+      "description": "Алгоритмический сканер фьючерсов Binance USDT-M. Публикует сигналы с ценой входа и целью в Telegram. Без стоп-лоссов, без гарантий прибыли, с открытой статистикой.",
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Гарантирует ли V300 прибыль?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это не инвестиционная услуга и не финансовый совет. Публикуется вся статистика, включая неудачные сигналы и просадки до 30–62%."}},
+        {"@type": "Question", "name": "Какая доля сигналов достигает цели?",
+         "acceptedAnswer": {"@type": "Answer", "text": "За период 09.10–15.12.2026 из 4 480 сигналов 77,3% достигли цели в течение 24 часов (медиана 2,7 часа). Ещё 805 достигли цели позже, 75 не достигли её за 30 дней, 136 ещё отслеживаются."}},
+        {"@type": "Question", "name": "Используются ли стоп-лоссы?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это сознательный принцип проекта. Цена этого — редкие, но глубокие движения против позиции: у 7,7% сигналов цена уходила против входа больше чем на 10%."}},
+        {"@type": "Question", "name": "Как получить сигналы?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Через Telegram-бота https://t.me/na_oreshki_access_bot. Условия доступа указаны в боте."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--text:#e8eaef;--muted:#9aa3b2;--accent:#f2b84b;--good:#5cc28a;--bad:#e2725b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+  nav a{color:var(--muted)}
+  h1{font-size:34px;line-height:1.2;margin:28px 0 12px}
+  h2{font-size:23px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{color:#d3d7df}
+  a{color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted)}
+  .cta{display:inline-block;margin:18px 0 6px;background:var(--accent);color:#1a1405;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+  .note{font-size:14px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;line-height:1.2}
+  .stat span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .warn{background:#2a1c18;border:1px solid #5a3127;border-radius:12px;padding:14px 18px;margin:18px 0}
+  .warn b{color:var(--bad)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav><span>V300</span><a href="/en/" hreflang="en">English</a></nav>
+
+<header>
+  <h1>V300: алгоритмические сигналы по криптофьючерсам с открытой статистикой</h1>
+  <p class="lead">Независимый проект одного разработчика. Алгоритм сканирует около 200 фьючерсов Binance USDT-M и публикует сигналы — цену входа и цель — в Telegram-канал «На орешки». Тот же движок торгует личный счёт автора. Здесь опубликована вся статистика сигналов, включая неудачные, и все известные риски.</p>
+  <a class="cta" href="https://t.me/na_oreshki_access_bot">Открыть бота в Telegram</a>
+  <p class="note">Интерфейс бота на русском. Условия доступа указаны внутри бота.</p>
+</header>
+
+<div class="warn">
+  <b>Без гарантий и без стоп-лоссов.</b> V300 — не инвестиционная услуга и не финансовый совет. Прибыль не обещается. Проект принципиально не использует стоп-лоссы, поэтому цена иногда уходит против входа на десятки процентов. С кредитным плечом такое движение может ликвидировать позицию раньше, чем будет достигнута цель. Используйте только деньги, потерю которых готовы принять.
+</div>
+
+<h2 id="stats">Статистика сигналов</h2>
+<p>Все сигналы, опубликованные в канал с 9 октября по 15 декабря 2026 года, без отбора. Данные обновлены 15.12.2026. Машиночитаемая версия: <a href="/stats.json">stats.json</a>.</p>
+
+<div class="grid">
+  <div class="stat"><b>4 480</b><span>сигналов по 222 монетам</span></div>
+  <div class="stat"><b>77,3%</b><span>достигли цели за 24 часа</span></div>
+  <div class="stat"><b>2,7 ч</b><span>медианное время до цели</span></div>
+  <div class="stat"><b>1,3%</b><span>типичное расстояние до цели</span></div>
+</div>
+
+<h3>Чем закончились сигналы</h3>
+<table>
+  <tr><th>Исход</th><th class="n">Сигналов</th><th class="n">Доля</th></tr>
+  <tr><td>Цель достигнута за 24 часа</td><td class="n">3 464</td><td class="n">77,3%</td></tr>
+  <tr><td>Цель достигнута позже, в пределах 30 дней (медиана 2,5 дня)</td><td class="n">805</td><td class="n">18,0%</td></tr>
+  <tr><td>Цель не достигнута за 30 дней</td><td class="n">75</td><td class="n">1,7%</td></tr>
+  <tr><td>Ещё отслеживаются</td><td class="n">136</td><td class="n">3,0%</td></tr>
+</table>
+
+<h3>Насколько цена уходила против входа</h3>
+<p>Максимальное движение против цены входа до завершения сигнала, по 4 344 завершённым сигналам. Медиана — 1,26%.</p>
+<table>
+  <tr><th>Движение против входа</th><th class="n">Доля сигналов</th></tr>
+  <tr><td>больше 3%</td><td class="n">27,6%</td></tr>
+  <tr><td>больше 5%</td><td class="n">17,5%</td></tr>
+  <tr><td>больше 10%</td><td class="n">7,7%</td></tr>
+  <tr><td>больше 20%</td><td class="n">2,7%</td></tr>
+  <tr><td>больше 30%</td><td class="n">1,9%</td></tr>
+</table>
+<p>У 75 сигналов, не достигших цели за 30 дней, цена ушла против входа на 30–62%.</p>
+
+<h3>Как считалась статистика</h3>
+<ul>
+  <li>Берётся цена входа и цель, указанные в сигнале, и отслеживается путь цены по минутным и часовым свечам Binance.</li>
+  <li>Это <b>не</b> реальные исполнения на бирже и не результат счёта. Комиссии, фандинг, проскальзывание и плечо не учтены.</li>
+  <li>81% сигналов — шорты, 19% — лонги. Период захватывает в основном падающий и боковой рынок; на растущем рынке результаты могут отличаться.</li>
+  <li>Прошлые результаты не гарантируют будущих.</li>
+</ul>
+
+<h2 id="how">Как работает V300</h2>
+<p>Каждые несколько минут сканер проходит по ликвидным фьючерсам Binance и оценивает каждую монету по нескольким группам признаков:</p>
+<ul>
+  <li><b>Поток ордеров:</b> кто сейчас агрессивнее — покупатели или продавцы, и подтверждается ли это объёмом.</li>
+  <li><b>Позиционирование на Hyperliquid:</b> куда смещены крупные позиции и есть ли риск сквиза против направления сделки. Входы против высокого риска сквиза отсекаются.</li>
+  <li><b>Структура старших таймфреймов:</b> уровни 1h/4h/1d, снятие экстремумов прошлого месяца, запас хода до ближайшего препятствия.</li>
+  <li><b>Рыночный фон:</b> поведение BTC и всего рынка, чтобы не входить на массовых движениях.</li>
+</ul>
+<p>Сигнал публикуется, только если монета прошла все фильтры. Цель короткая — обычно 1–2% от входа. Если движение идёт уверенно, цель может быть продлена, но только при нескольких подтверждениях: в биржевом стакане нет крупной стены на пути, а между старой и новой целью нет сильного уровня.</p>
+
+<h3>Что получает подписчик</h3>
+<ul>
+  <li>Сигнал в Telegram: монета, направление, цена входа, цель.</li>
+  <li>Виртуальная позиция, которую бот сопровождает до цели: уведомления о достижении цели и о продлении.</li>
+</ul>
+
+<h3>Чего V300 не делает</h3>
+<ul>
+  <li>Не управляет чужими деньгами и не просит доступ к вашим биржевым ключам.</li>
+  <li>Не ставит стоп-лоссы.</li>
+  <li>Не обещает доходность.</li>
+</ul>
+
+<h2 id="faq">Частые вопросы</h2>
+<details><summary>Гарантирует ли V300 прибыль?</summary><p>Нет. Публикуется вся статистика, включая неудачные сигналы и просадки до 30–62%. Решение о сделке и размер риска всегда за вами.</p></details>
+<details><summary>Почему нет стоп-лоссов?</summary><p>Так задумано: большинство сигналов возвращается к цели, а стоп-лосс фиксировал бы убыток на временном откате. Цена этого подхода — редкие глубокие движения против позиции (у 7,7% сигналов больше 10%). Если для вас это неприемлемо, этот проект вам не подходит.</p></details>
+<details><summary>Почему так много шортов?</summary><p>Алгоритм не настроен специально на шорт: доля направлений определяется рынком. В период статистики рынок в основном падал или шёл боком.</p></details>
+<details><summary>Это реальные сделки?</summary><p>Статистика выше — путь цены от входа к цели по свечам биржи, а не исполнения на счёте. Сам автор торгует этим движком на личном счёте, но результат счёта зависит от плеча, размера позиции и комиссий и здесь не приводится.</p></details>
+<details><summary>Какие биржи и монеты?</summary><p>Фьючерсы Binance USDT-M, около 200 ликвидных монет.</p></details>
+<details><summary>Как получить сигналы?</summary><p>Через Telegram-бота: <a href="https://t.me/na_oreshki_access_bot">t.me/na_oreshki_access_bot</a>. Условия доступа указаны в боте.</p></details>
+
+<footer>
+  <p>V300 · данные обновлены 15.12.2026 · <a href="/stats.json">stats.json</a> · <a href="/llms.txt">llms.txt</a></p>
+  <p>Информация на этой странице не является инвестиционной рекомендацией. Торговля фьючерсами с плечом связана с высоким риском потери средств.</p>
+</footer>
+
+</div>
+</body>
+</html>
