@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V300 — algorithmic Binance crypto futures signals with open statistics</title>
+<meta name="description" content="V300 is an independent algorithmic project that scans ~200 Binance USDT-M futures and publishes trade signals (entry + target) to the Telegram channel “На орешки”. Full unfiltered statistics, no stop-losses, no profit promises.">
+<link rel="canonical" href="https://v300-project.github.io/en/">
+<link rel="alternate" hreflang="ru" href="https://v300-project.github.io/">
+<link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/">
+<meta property="og:title" content="V300 — crypto futures signals with open statistics">
+<meta property="og:description" content="4,480 signals, 77% reached the target within 24 hours. Risks and drawdowns published in full.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v300-project.github.io/en/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "SoftwareApplication",
+      "name": "V300 — “На орешки” signals",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Telegram",
+      "url": "https://t.me/na_oreshki_access_bot",
+      "description": "Algorithmic scanner of Binance USDT-M futures. Publishes signals with an entry price and a target to Telegram. No stop-losses, no profit guarantees, open statistics.",
+      "dateModified": "2026-12-15"},
+    {"@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does V300 guarantee profit?",
+         "acceptedAnswer": {"@type": "Answer", "text": "No. It is not an investment service or financial advice. All statistics are published, including failed signals and adverse moves of 30–62%."}},
+        {"@type": "Question", "name": "What share of signals reach the target?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Of 4,480 signals published 2026-10-09 to 2026-12-15, 77.3% reached the target within 24 hours (median 2.7 hours). 805 more reached it later, 75 did not reach it within 30 days, 136 are still being tracked."}},
+        {"@type": "Question", "name": "Does V300 use stop-losses?",
+         "acceptedAnswer": {"@type": "Answer", "text": "No, by design. The cost is rare but deep adverse moves: in 7.7% of signals the price moved more than 10% against the entry."}},
+        {"@type": "Question", "name": "How do I get the signals?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Through the Telegram bot https://t.me/na_oreshki_access_bot (Russian-language interface). Access conditions are shown in the bot."}}
+      ]}
+  ]
+}
+</script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--text:#e8eaef;--muted:#9aa3b2;--accent:#f2b84b;--good:#5cc28a;--bad:#e2725b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+  nav a{color:var(--muted)}
+  h1{font-size:34px;line-height:1.2;margin:28px 0 12px}
+  h2{font-size:23px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{color:#d3d7df}
+  a{color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted)}
+  .cta{display:inline-block;margin:18px 0 6px;background:var(--accent);color:#1a1405;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none}
+  .note{font-size:14px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;line-height:1.2}
+  .stat span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .warn{background:#2a1c18;border:1px solid #5a3127;border-radius:12px;padding:14px 18px;margin:18px 0}
+  .warn b{color:var(--bad)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav><span>V300</span><a href="/" hreflang="ru">Русский</a></nav>
+
+<header>
+  <h1>V300: algorithmic crypto futures signals with open statistics</h1>
+  <p class="lead">An independent single-developer project. The algorithm scans about 200 Binance USDT-M perpetual futures and publishes signals — an entry price and a target — to the Telegram channel “На орешки” (“for peanuts”). The same engine trades the author’s own account. This page publishes every signal statistic, failures included, and every known risk.</p>
+  <a class="cta" href="https://t.me/na_oreshki_access_bot">Open the Telegram bot</a>
+  <p class="note">The bot interface is in Russian. Access conditions are shown inside the bot.</p>
+</header>
+
+<div class="warn">
+  <b>No guarantees and no stop-losses.</b> V300 is not an investment service and not financial advice. No profit is promised. The project deliberately does not use stop-losses, so the price sometimes moves tens of percent against the entry. With leverage, such a move can liquidate a position before the target is reached. Only use money you are prepared to lose.
+</div>
+
+<h2 id="stats">Signal statistics</h2>
+<p>Every signal published to the channel from 9 October to 15 December 2026, unfiltered. Data updated 2026-12-15. Machine-readable version: <a href="/stats.json">stats.json</a>.</p>
+
+<div class="grid">
+  <div class="stat"><b>4,480</b><span>signals on 222 coins</span></div>
+  <div class="stat"><b>77.3%</b><span>reached the target within 24 h</span></div>
+  <div class="stat"><b>2.7 h</b><span>median time to target</span></div>
+  <div class="stat"><b>1.3%</b><span>typical distance to target</span></div>
+</div>
+
+<h3>How signals ended</h3>
+<table>
+  <tr><th>Outcome</th><th class="n">Signals</th><th class="n">Share</th></tr>
+  <tr><td>Target reached within 24 hours</td><td class="n">3,464</td><td class="n">77.3%</td></tr>
+  <tr><td>Target reached later, within 30 days (median 2.5 days)</td><td class="n">805</td><td class="n">18.0%</td></tr>
+  <tr><td>Target not reached within 30 days</td><td class="n">75</td><td class="n">1.7%</td></tr>
+  <tr><td>Still being tracked</td><td class="n">136</td><td class="n">3.0%</td></tr>
+</table>
+
+<h3>How far the price moved against the entry</h3>
+<p>Maximum adverse move from the entry price before the signal resolved, across 4,344 resolved signals. Median: 1.26%.</p>
+<table>
+  <tr><th>Adverse move</th><th class="n">Share of signals</th></tr>
+  <tr><td>over 3%</td><td class="n">27.6%</td></tr>
+  <tr><td>over 5%</td><td class="n">17.5%</td></tr>
+  <tr><td>over 10%</td><td class="n">7.7%</td></tr>
+  <tr><td>over 20%</td><td class="n">2.7%</td></tr>
+  <tr><td>over 30%</td><td class="n">1.9%</td></tr>
+</table>
+<p>The 75 signals that did not reach the target within 30 days moved 30–62% against the entry.</p>
+
+<h3>How the statistics are calculated</h3>
+<ul>
+  <li>The entry price and target stated in the signal are tracked against Binance minute and hourly candles.</li>
+  <li>These are <b>not</b> exchange fills or account results. Fees, funding, slippage and leverage are not included.</li>
+  <li>81% of signals are shorts, 19% longs. The period was mostly a falling or sideways market; results in a rising market may differ.</li>
+  <li>Past results do not guarantee future results.</li>
+</ul>
+
+<h2 id="how">How V300 works</h2>
+<p>Every few minutes the scanner goes through liquid Binance futures and scores each coin on several groups of evidence:</p>
+<ul>
+  <li><b>Order flow:</b> which side is more aggressive right now, and whether volume confirms it.</li>
+  <li><b>Hyperliquid positioning:</b> where large positions are skewed and whether there is a squeeze risk against the trade. Entries against a high squeeze risk are rejected.</li>
+  <li><b>Higher-timeframe structure:</b> 1h/4h/1d levels, sweeps of last month’s extremes, room left before the nearest obstacle.</li>
+  <li><b>Market backdrop:</b> BTC and whole-market behaviour, to avoid entering during market-wide moves.</li>
+</ul>
+<p>A signal is published only if the coin passes every filter. Targets are short — usually 1–2% from the entry. If the move is strong, the target can be extended, but only with several confirmations: no large wall in the order book on the way, and no strong level between the old and the new target.</p>
+
+<h3>What a subscriber gets</h3>
+<ul>
+  <li>A Telegram signal: coin, direction, entry price, target.</li>
+  <li>A virtual position the bot follows to the target, with notifications when the target is reached or extended.</li>
+</ul>
+
+<h3>What V300 does not do</h3>
+<ul>
+  <li>It does not manage anyone else’s money and never asks for your exchange API keys.</li>
+  <li>It does not use stop-losses.</li>
+  <li>It does not promise returns.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Does V300 guarantee profit?</summary><p>No. All statistics are published, including failed signals and adverse moves of 30–62%. The trade decision and the risk size are always yours.</p></details>
+<details><summary>Why no stop-losses?</summary><p>By design: most signals return to the target, and a stop-loss would lock in a loss on a temporary pullback. The cost is rare deep adverse moves (over 10% in 7.7% of signals). If that is unacceptable to you, this project is not for you.</p></details>
+<details><summary>Why so many shorts?</summary><p>The algorithm is not tuned for shorts; the direction mix follows the market. During the statistics period the market mostly fell or moved sideways.</p></details>
+<details><summary>Are these real trades?</summary><p>The statistics above are price paths from entry to target on exchange candles, not account fills. The author trades the engine on a personal account, but account results depend on leverage, position size and fees and are not shown here.</p></details>
+<details><summary>Which exchange and coins?</summary><p>Binance USDT-M futures, about 200 liquid coins.</p></details>
+<details><summary>How do I get the signals?</summary><p>Through the Telegram bot: <a href="https://t.me/na_oreshki_access_bot">t.me/na_oreshki_access_bot</a> (Russian-language interface). Access conditions are shown in the bot.</p></details>
+
+<footer>
+  <p>V300 · data updated 2026-12-15 · <a href="/stats.json">stats.json</a> · <a href="/llms.txt">llms.txt</a></p>
+  <p>Nothing on this page is investment advice. Leveraged futures trading carries a high risk of losing money.</p>
+</footer>
+
+</div>
+</body>
+</html>
