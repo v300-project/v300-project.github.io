@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V300 — проверка сигналов: отпечатки, опубликованные заранее</title>
+<meta name="description" content="Каждый сигнал «На орешки» получает номер и отпечаток SHA-256 в момент публикации. Через неделю сигнал раскрывается — любой может проверить, что он не подрисован задним числом.">
+<link rel="canonical" href="https://v300-project.github.io/proof.html">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--text:#e8eaef;--muted:#9aa3b2;--accent:#f2b84b;--good:#5cc28a;--bad:#e2725b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+  nav a{color:var(--muted)}
+  h1{font-size:34px;line-height:1.2;margin:28px 0 12px}
+  h2{font-size:23px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  p,li{color:#d3d7df}
+  a{color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted)}
+  .note{font-size:14px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;line-height:1.2}
+  .stat span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font-size:12px;word-break:break-all;color:var(--muted)}
+  input{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px monospace}
+  button{margin-top:10px;background:var(--accent);color:#1a1405;font-weight:700;padding:10px 18px;border:0;border-radius:10px;cursor:pointer}
+  .ok{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body><div class="wrap">
+<nav><a href="/">← V300</a><span>Проверка сигналов</span></nav>
+<h1>Сигналы, которые нельзя подрисовать задним числом</h1>
+<p class="lead">Каждый сигнал «На орешки» в момент публикации получает номер по порядку и «отпечаток» — запечатанный конверт.
+Через неделю конверт вскрывается: видно, какая это была монета и чем закончилось. Проверить может любой, прямо на этой странице.</p>
+
+<h2>Как это работает</h2>
+<ol>
+<li>В момент сигнала в публичном канале появляется «🔒 Сигнал №N» и отпечаток — длинная строка из букв и цифр. По ней невозможно понять ни монету, ни направление.</li>
+<li>Через неделю появляется «🔓 Сигнал №N»: дата, монета, направление, случайная «соль» и итог. От этой строки считается тот же отпечаток — совпадение доказывает, что сигнал был известен заранее.</li>
+<li><b>Номера идут подряд без пропусков.</b> Неудачный сигнал нельзя «потерять» — дырка в нумерации была бы видна сразу.</li>
+<li>Раз в сутки общий отпечаток дня закрепляется в блокчейне Bitcoin через <a href="https://opentimestamps.org/" rel="noopener">OpenTimestamps</a>. После этого изменить его не может никто, включая нас.</li>
+</ol>
+
+<h2>Проверить строку</h2>
+<p class="note">Скопируйте строку из поста «🔓» (начинается с V300PROOF1) — страница посчитает её отпечаток SHA-256 прямо в вашем браузере и сравнит с опубликованным.</p>
+<input id="line" placeholder="V300PROOF1|12|2026-12-19|BTCUSDT|LONG|…">
+<button onclick="check()">Проверить</button>
+<p id="res"></p>
+
+<h2>Итоги раскрытых сигналов</h2>
+<div class="grid" id="stats"></div>
+<p class="note" id="upd"></p>
+
+<h2>Все сигналы</h2>
+<table><thead><tr><th>№</th><th>Дата</th><th>Сигнал</th><th>Итог</th><th>Отпечаток</th></tr></thead><tbody id="rows"></tbody></table>
+
+<h2>Сутки в блокчейне</h2>
+<p class="note">Для каждого дня: сколько отпечатков и их общий отпечаток. Файл .ots проверяется на <a href="https://opentimestamps.org/" rel="noopener">opentimestamps.org</a> вместе со списком отпечатков дня (кнопка «список»).</p>
+<table><thead><tr><th>День</th><th>Сигналов</th><th>Общий отпечаток</th><th>Файлы</th></tr></thead><tbody id="days"></tbody></table>
+
+<footer>V300 — независимый проект. Не является финансовой рекомендацией. Итоги — по статистике проекта: «тейк» — цель достигнута в окне проверки, «позже» — после окна, «не достигнут» — не достигнута за горизонт проверки, «в работе» — горизонт ещё не закончился.</footer>
+</div>
+<script>
+const OUT={TAKE:'тейк',LATE:'тейк позже',FAIL:'не достигнут',OPEN:'в работе'};
+let DATA=null;
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function check(){const line=document.getElementById('line').value.trim();const r=document.getElementById('res');
+ if(!line.startsWith('V300PROOF1|')){r.innerHTML='<span class="bad">Строка должна начинаться с V300PROOF1|</span>';return}
+ const h=await sha(line);const n=parseInt(line.split('|')[1],10);const it=DATA&&DATA.items.find(x=>x.n===n);
+ if(!it){r.innerHTML='Отпечаток строки: <code>'+h+'</code><br>Сигнала №'+n+' в списке нет.';return}
+ r.innerHTML=(it.hash===h?'<span class="ok">✅ Совпадает с отпечатком сигнала №'+n+', опубликованным '+esc(it.date)+'</span>':
+  '<span class="bad">❌ Не совпадает с отпечатком сигнала №'+n+'</span>')+'<br>Отпечаток строки: <code>'+h+'</code>'}
+function dl(name,b64){const a=document.createElement('a');a.href='data:application/octet-stream;base64,'+b64;a.download=name;a.click()}
+function dlText(name,text){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);a.download=name;a.click()}
+fetch('proofs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
+ const s=d.stats||{};const tot=Object.values(s).reduce((a,b)=>a+b,0);
+ document.getElementById('stats').innerHTML=[['Раскрыто',tot],['Тейк',s.TAKE||0],['Тейк позже',s.LATE||0],['Не достигнут',s.FAIL||0],['В работе',s.OPEN||0]]
+  .map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
+ document.getElementById('upd').textContent='Данные обновлены: '+d.updated+'. Сигналы раскрываются через '+d.reveal_after_days+' дней.';
+ document.getElementById('rows').innerHTML=d.items.slice().reverse().map(i=>'<tr><td>'+i.n+'</td><td>'+esc(i.date)+'</td><td>'+
+  (i.line?esc(i.symbol)+' '+(i.side==='LONG'?'лонг':'шорт'):'🔒 запечатан')+'</td><td>'+(i.outcome?OUT[i.outcome]||esc(i.outcome):'—')+
+  '</td><td><code>'+esc(i.hash)+'</code>'+(i.line?'<br><code>'+esc(i.line)+'</code>':'')+'</td></tr>').join('');
+ const byDay={};d.items.forEach(i=>{(byDay[i.date]=byDay[i.date]||[]).push(i)});
+ document.getElementById('days').innerHTML=Object.entries(d.days||{}).sort().reverse().map(([day,v])=>{
+  const list=(byDay[day]||[]).sort((a,b)=>a.n-b.n).map(i=>i.hash).join('\n');
+  const files=Object.entries(v.ots_b64||{}).map(([n,b])=>'<a href="#" onclick="dl(\''+n+'\',\''+b+'\');return false">'+esc(n.split('.').slice(-2,-1)[0])+'.ots</a>').join(' ');
+  return '<tr><td>'+esc(day)+'</td><td>'+v.count+'</td><td><code>'+esc(v.digest)+'</code></td><td>'+files+
+   ' <a href="#" onclick="dlText(\''+day+'.txt\','+JSON.stringify(list).replace(/"/g,'&quot;')+');return false">список</a></td></tr>'}).join('');
+}).catch(()=>{document.getElementById('upd').textContent='Данные пока не опубликованы.'});
+</script>
+</body></html>
