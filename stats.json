@@ -3,15 +3,15 @@
   "dataset": "Signals published to the Telegram channel \"На орешки\" (Binance USDT-M futures)",
   "period": {
     "from": "2026-10-09",
-    "to": "2026-12-17"
+    "to": "2026-12-19"
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "method_note": "Price path from the entry price stated in the signal to the stated target. Not exchange fills, not account PnL. Fees, funding, slippage and leverage are not included.",
-  "signals_total": 4626,
-  "coins": 222,
+  "signals_total": 4660,
+  "coins": 223,
   "direction": {
-    "SHORT": 3749,
-    "LONG": 877
+    "SHORT": 3753,
+    "LONG": 907
   },
   "target_distance_pct": {
     "median": 1.31,
@@ -19,25 +19,25 @@
     "p90": 2.3
   },
   "target_within_24h": {
-    "count": 3560,
-    "share_pct": 77.0,
+    "count": 3583,
+    "share_pct": 76.9,
     "median_hours": 2.7,
     "p90_hours": 13.0
   },
   "not_within_24h": {
-    "count": 1066,
-    "later_touched_within_30d": 815,
+    "count": 1077,
+    "later_touched_within_30d": 826,
     "later_touched_median_days": 2.5,
-    "not_touched_within_30d": 77,
-    "still_tracking": 174
+    "not_touched_within_30d": 79,
+    "still_tracking": 172
   },
-  "resolved_signals": 4452,
+  "resolved_signals": 4488,
   "max_adverse_move_pct_resolved": {
     "median": 1.25,
-    "share_over_3": 27.6,
-    "share_over_5": 17.3,
+    "share_over_3": 27.7,
+    "share_over_5": 17.5,
     "share_over_10": 7.7,
-    "share_over_20": 2.7,
+    "share_over_20": 2.8,
     "share_over_30": 2.0
   },
   "not_touched_within_30d_adverse_range_pct": [
