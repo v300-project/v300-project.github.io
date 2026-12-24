@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="ru" href="https://v300-project.github.io/">
 <link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/">
 <meta property="og:title" content="V300 — crypto futures signals with open statistics">
-<meta property="og:description" content="4,711 signals, 77% reached the target within 24 hours. Risks and drawdowns published in full.">
+<meta property="og:description" content="4,714 signals, 77% reached the target within 24 hours. Risks and drawdowns published in full.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://v300-project.github.io/en/">
 <script type="application/ld+json">
@@ -28,7 +28,7 @@
         {"@type": "Question", "name": "Does V300 guarantee profit?",
          "acceptedAnswer": {"@type": "Answer", "text": "No. It is not an investment service or financial advice. All statistics are published, including failed signals and adverse moves of up to 81%."}},
         {"@type": "Question", "name": "What share of signals reach the target?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Of 4,711 signals published 2026-10-09 to 2026-12-23, 76.8% reached the target within 24 hours (median 2.7 hours). 848 more reached it later, 82 did not reach it within 30 days, 161 are still being tracked."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "Of 4,714 signals published 2026-10-09 to 2026-12-24, 76.8% reached the target within 24 hours (median 2.7 hours). 848 more reached it later, 82 did not reach it within 30 days, 162 are still being tracked."}},
         {"@type": "Question", "name": "Does V300 use stop-losses?",
          "acceptedAnswer": {"@type": "Answer", "text": "No, by design. The cost is rare but deep adverse moves: in 8.0% of signals the price moved more than 10% against the entry."}},
         {"@type": "Question", "name": "How do I get the signals?",
@@ -84,10 +84,10 @@
 </div>
 
 <h2 id="stats">Signal statistics</h2>
-<p>Every signal published to the channel from 9 October to 23 December 2026, unfiltered. Data updated 2026-12-24. Machine-readable version: <a href="/stats.json">stats.json</a>.</p>
+<p>Every signal published to the channel from 9 October to 24 December 2026, unfiltered. Data updated 2026-12-24. Machine-readable version: <a href="/stats.json">stats.json</a>.</p>
 
 <div class="grid">
-  <div class="stat"><b>4,711</b><span>signals on 225 coins</span></div>
+  <div class="stat"><b>4,714</b><span>signals on 226 coins</span></div>
   <div class="stat"><b>76.8%</b><span>reached the target within 24 h</span></div>
   <div class="stat"><b>2.7 h</b><span>median time to target</span></div>
   <div class="stat"><b>1.3%</b><span>typical distance to target</span></div>
@@ -96,14 +96,14 @@
 <h3>How signals ended</h3>
 <table>
   <tr><th>Outcome</th><th class="n">Signals</th><th class="n">Share</th></tr>
-  <tr><td>Target reached within 24 hours</td><td class="n">3,620</td><td class="n">76.8%</td></tr>
+  <tr><td>Target reached within 24 hours</td><td class="n">3,622</td><td class="n">76.8%</td></tr>
   <tr><td>Target reached later, within 30 days (median 2.5 days)</td><td class="n">848</td><td class="n">18.0%</td></tr>
   <tr><td>Target not reached within 30 days</td><td class="n">82</td><td class="n">1.7%</td></tr>
-  <tr><td>Still being tracked</td><td class="n">161</td><td class="n">3.4%</td></tr>
+  <tr><td>Still being tracked</td><td class="n">162</td><td class="n">3.4%</td></tr>
 </table>
 
 <h3>How far the price moved against the entry</h3>
-<p>Maximum adverse move from the entry price before the signal resolved, across 4,550 resolved signals. Median: 1.26%.</p>
+<p>Maximum adverse move from the entry price before the signal resolved, across 4,552 resolved signals. Median: 1.26%.</p>
 <table>
   <tr><th>Adverse move</th><th class="n">Share of signals</th></tr>
   <tr><td>over 3%</td><td class="n">27.9%</td></tr>
@@ -132,9 +132,19 @@
   <li>A virtual position the bot follows to the target, with notifications when the target is reached or extended.</li>
 </ul>
 
+<h3 id="vip">VIP — the executor program</h3>
+<p>The main branch of the project. A program for your computer (Windows or Linux) receives signed plans for the same signals and opens trades on <b>your own</b> futures account: entry, add-ons by the project’s rules and a take-profit placed on the exchange right away. Exchanges: Binance, Bybit, MEXC, Bitget.</p>
+<ul>
+  <li>You create the API key without withdrawal rights. It is stored only on your computer, encrypted, and is never sent anywhere — not to the project and not to Telegram.</li>
+  <li>Your settings: number of cells, entry size, leverage (max x3), reserve, directions. A paper mode is available: real prices, virtual trades.</li>
+  <li>VIP-spot is a separate subscription for a spot wallet in the same program: laddered buys and partial sells on the way up, no leverage.</li>
+  <li>New members get a free trial week with VIP: futures can run live right away, the spot wallet runs in paper mode.</li>
+</ul>
+<p class="note">Automated execution does not make trading safe: there are no stop-losses, a position can stay in loss for a long time or be liquidated when leverage is used.</p>
+
 <h3>What V300 does not do</h3>
 <ul>
-  <li>It does not manage anyone else’s money and never asks for your exchange API keys.</li>
+  <li>It does not manage anyone else’s money and never receives your exchange API keys: with VIP the key stays only on your computer.</li>
   <li>It does not use stop-losses.</li>
   <li>It does not promise returns.</li>
 </ul>
@@ -145,6 +155,7 @@
 <details><summary>What decides the short/long mix?</summary><p>The algorithm is not tuned for one direction; the mix follows the market. In the current period shorts were 80% of signals and longs 20%.</p></details>
 <details><summary>Are these real trades?</summary><p>The statistics above are price paths from entry to target on exchange candles, not account fills. The author trades the engine on a personal account, but account results depend on leverage, position size and fees and are not shown here.</p></details>
 <details><summary>Which exchange and coins?</summary><p>Binance USDT-M futures, about 200 liquid coins.</p></details>
+<details><summary>What is VIP and who has access to the API key?</summary><p>VIP is a program that executes the project’s signals on your own account. The API key, without withdrawal rights, is stored only on your computer, encrypted; the project never sees or receives it. New members can try VIP for free during the trial week.</p></details>
 <details><summary>How do I get the signals?</summary><p>Through the Telegram bot: <a href="https://t.me/na_oreshki_access_bot">t.me/na_oreshki_access_bot</a> (Russian-language interface). Access conditions are shown in the bot.</p></details>
 
 <footer>
