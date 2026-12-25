@@ -5,13 +5,13 @@
     "from": "2026-10-09",
     "to": "2026-12-24"
   },
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "method_note": "Price path from the entry price stated in the signal to the stated target. Not exchange fills, not account PnL. Fees, funding, slippage and leverage are not included.",
-  "signals_total": 4714,
+  "signals_total": 4734,
   "coins": 226,
   "direction": {
-    "SHORT": 3758,
-    "LONG": 956
+    "SHORT": 3762,
+    "LONG": 972
   },
   "target_distance_pct": {
     "median": 1.31,
@@ -19,19 +19,19 @@
     "p90": 2.3
   },
   "target_within_24h": {
-    "count": 3622,
+    "count": 3636,
     "share_pct": 76.8,
     "median_hours": 2.7,
     "p90_hours": 13.0
   },
   "not_within_24h": {
-    "count": 1092,
-    "later_touched_within_30d": 848,
+    "count": 1098,
+    "later_touched_within_30d": 856,
     "later_touched_median_days": 2.5,
     "not_touched_within_30d": 82,
-    "still_tracking": 162
+    "still_tracking": 160
   },
-  "resolved_signals": 4552,
+  "resolved_signals": 4574,
   "max_adverse_move_pct_resolved": {
     "median": 1.26,
     "share_over_3": 27.9,
