@@ -6,6 +6,8 @@
 <title>V300 — проверка сигналов: отпечатки, опубликованные заранее</title>
 <meta name="description" content="Каждый сигнал «На орешки» получает номер и отпечаток SHA-256 в момент публикации. Через неделю сигнал раскрывается — любой может проверить, что он не подрисован задним числом.">
 <link rel="canonical" href="https://v300-project.github.io/proof.html">
+<link rel="alternate" hreflang="ru" href="https://v300-project.github.io/proof.html">
+<link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/proof.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--text:#e8eaef;--muted:#9aa3b2;--accent:#f2b84b;--good:#5cc28a;--bad:#e2725b}
@@ -71,6 +73,10 @@
   body.bg-a2 .toc{background:rgba(11,14,18,.88)}
   body.bg-a2 h1{text-shadow:0 0 28px rgba(242,184,75,.18)}
 
+  /* LANG_SWITCH_V1 */
+  .lang{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid rgba(242,184,75,.45);border-radius:999px;color:#f2b84b;text-decoration:none;font-weight:700;font-size:13px}
+  .lang:hover{background:#f2b84b;color:#1a1405}
+  .lang b{color:#fff}
   /* SITE_STYLE_V2: шрифт, кнопки, обрамление */
   body{font-family:Manrope,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;letter-spacing:.005em}
   h1{font-weight:800;letter-spacing:-.02em;font-size:40px;
@@ -110,7 +116,7 @@
 </style>
 </head>
 <body class="bg-a2"><div class="frame"><i></i><i></i><i></i><i></i><b></b><b></b></div><div class="wrap">
-<nav><a href="/">← V300</a><span>Проверка сигналов</span></nav>
+<nav><a href="/">← V300</a><span>Проверка сигналов <a class="lang" href="/en/proof.html" hreflang="en" title="English version"><b>RU</b> | EN</a></span></nav>
 <h1>Сигналы, которые нельзя подрисовать задним числом</h1>
 <p class="lead">Каждый сигнал «На орешки» в момент публикации получает номер по порядку и «отпечаток» — запечатанный конверт.
 Через неделю конверт вскрывается: видно, какая это была монета и чем закончилось. Проверить может любой, прямо на этой странице.</p>
@@ -159,7 +165,7 @@ async function check(){const line=document.getElementById('line').value.trim();c
   '<span class="bad">❌ Не совпадает с отпечатком сигнала №'+n+'</span>')+'<br>Отпечаток строки: <code>'+h+'</code>'}
 function dl(name,b64){const a=document.createElement('a');a.href='data:application/octet-stream;base64,'+b64;a.download=name;a.click()}
 function dlText(name,text){const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);a.download=name;a.click()}
-fetch('proofs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
+fetch('/proofs.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;
  const s=d.stats||{};const tot=Object.values(s).reduce((a,b)=>a+b,0);
  document.getElementById('stats').innerHTML=[['Раскрыто',tot],['Тейк',s.TAKE||0],['Тейк позже',s.LATE||0],['Не достигнут',s.FAIL||0],['В работе',s.OPEN||0]]
   .map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
