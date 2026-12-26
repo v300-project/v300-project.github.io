@@ -8,5 +8,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/"/></url>
   <url><loc>https://v300-project.github.io/llms.txt</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://v300-project.github.io/stats.json</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://v300-project.github.io/proof.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://v300-project.github.io/proof.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://v300-project.github.io/proof.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/proof.html"/></url>
+  <url><loc>https://v300-project.github.io/en/proof.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://v300-project.github.io/proof.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://v300-project.github.io/en/proof.html"/></url>
 </urlset>
