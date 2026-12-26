@@ -3,15 +3,15 @@
   "dataset": "Signals published to the Telegram channel \"На орешки\" (Binance USDT-M futures)",
   "period": {
     "from": "2026-10-09",
-    "to": "2026-12-24"
+    "to": "2026-12-25"
   },
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "method_note": "Price path from the entry price stated in the signal to the stated target. Not exchange fills, not account PnL. Fees, funding, slippage and leverage are not included.",
-  "signals_total": 4734,
+  "signals_total": 4736,
   "coins": 226,
   "direction": {
     "SHORT": 3762,
-    "LONG": 972
+    "LONG": 974
   },
   "target_distance_pct": {
     "median": 1.31,
@@ -19,19 +19,19 @@
     "p90": 2.3
   },
   "target_within_24h": {
-    "count": 3636,
+    "count": 3637,
     "share_pct": 76.8,
     "median_hours": 2.7,
     "p90_hours": 13.0
   },
   "not_within_24h": {
-    "count": 1098,
+    "count": 1099,
     "later_touched_within_30d": 856,
     "later_touched_median_days": 2.5,
-    "not_touched_within_30d": 82,
-    "still_tracking": 160
+    "not_touched_within_30d": 84,
+    "still_tracking": 159
   },
-  "resolved_signals": 4574,
+  "resolved_signals": 4577,
   "max_adverse_move_pct_resolved": {
     "median": 1.26,
     "share_over_3": 27.9,
