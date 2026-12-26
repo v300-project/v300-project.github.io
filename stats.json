@@ -28,20 +28,20 @@
     "count": 1099,
     "later_touched_within_30d": 856,
     "later_touched_median_days": 2.5,
-    "not_touched_within_30d": 84,
-    "still_tracking": 159
+    "not_touched_within_30d": 85,
+    "still_tracking": 158
   },
-  "resolved_signals": 4577,
+  "resolved_signals": 4578,
   "max_adverse_move_pct_resolved": {
     "median": 1.26,
-    "share_over_3": 27.9,
+    "share_over_3": 28.0,
     "share_over_5": 17.8,
-    "share_over_10": 8.0,
-    "share_over_20": 2.9,
+    "share_over_10": 8.1,
+    "share_over_20": 3.0,
     "share_over_30": 2.1
   },
   "not_touched_within_30d_adverse_range_pct": [
     13,
-    81
+    87
   ]
 }
